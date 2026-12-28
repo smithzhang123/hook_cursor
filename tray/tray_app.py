@@ -369,7 +369,11 @@ def handle_job(path, icon):
             answer = answer.rstrip() + "\n\n【本机文件】\n" + "\n".join(notes)
             hint(icon, notes[-1])
         else:
-            hint(icon, "服务已返回，正在写回这条对话。")
+            model_hint = str(result.get("model") or "").strip()
+            if model_hint:
+                hint(icon, "服务已返回（模型：%s），正在写回对话。" % model_hint)
+            else:
+                hint(icon, "服务已返回，正在写回这条对话。")
         model_name = str(result.get("model") or "").strip()
         answer = with_model_stamp(answer, model_name)
         write_out(identity, {"ok": True, "answer": answer})
