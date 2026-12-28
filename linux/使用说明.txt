@@ -1,0 +1,28 @@
+在 Linux 上使用本机服务
+
+1. 解压
+   tar -xzf hook_cursor-linux.tar.gz
+   cd hook_cursor
+
+2. 启动（只监听这台机器的 127.0.0.1:8787）
+   sh linux/start.sh
+
+   需要 python3 和 venv。没有 venv 时：
+   sudo apt install python3 python3-venv
+
+3. 打开网页
+   http://127.0.0.1:8787
+
+   管理账号、用户、密钥池和邮箱配置都在包里的 data/ 中，与当前开发机一致。
+   购买套餐仍是本地模拟，确认后不会从微信或支付宝扣款。
+
+4. 让 Cursor 走这套服务
+   start.sh 会把钩子写进当前目录和 ~/.cursor/hooks.json。
+   重载 Cursor 窗口。用普通账号在网页注册并登录。
+   有桌面时再运行：
+   .venv/bin/python tray/tray_app.py
+   托盘里登录并保持「启动服务」。没有托盘心跳时，Cursor 会跳过这套服务，继续原来的对话。
+
+5. 数据
+   data/hook_cursor.db、data/smtp.env、data/sms_pepper 已打进包里。
+   解压后就是这台开发机上的用户、密钥池和发信配置。这个压缩包含密钥，只留在自己的机器上。

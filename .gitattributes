@@ -1,0 +1,5 @@
+# Linux shebang scripts must stay LF. Windows batch must stay CRLF.
+hook/cursor_hook.sh text eol=lf
+hook/hook.py text eol=lf
+linux/*.sh text eol=lf
+*.cmd text eol=crlf

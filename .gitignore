@@ -1,0 +1,16 @@
+data/
+
+# Build / PyInstaller
+dist/
+installer/
+*.spec.bak
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Local ops script with server credentials (do not commit)
+_tmp_check_svc.py

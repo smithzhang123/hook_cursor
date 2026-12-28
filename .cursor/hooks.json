@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeSubmitPrompt": [
+      {
+        "command": "D:\\project\\hook_cursor\\.cursor\\hooks\\cursor_hook.cmd",
+        "timeout": 120
+      }
+    ]
+  }
+}
